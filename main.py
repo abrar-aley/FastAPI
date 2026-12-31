@@ -1,22 +1,21 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,status
 from pydantic import BaseModel
 
 app= FastAPI() 
 
-class product(BaseModel):
+class Students(BaseModel):
     name: str
-    price:float
-    category:str
-    stock:int
+    age:int
+    department:str
+    cgpa:float
+    semester:int
+    email:str | None=None
 
+class Students_response(BaseModel):
+    name:str
+    department:str
+    cgpa:float
 
-@app.get("/")
-def home():
-    return{"messege":"Welcome to our clothing store"}
-
-@app.post("/products")
-def create_product(product:product):
-    return{
-        "messege":"product created successfully!",
-        "product":product
-    }
+@app.post("/students",response_model=Students_response,status_code=status.HTTP_100_CONTINUE)
+def create_product(student:Students):
+    return student
