@@ -1,21 +1,20 @@
-from fastapi import FastAPI,status
+from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel
 
 app= FastAPI() 
 
-class Students(BaseModel):
-    name: str
-    age:int
-    department:str
-    cgpa:float
-    semester:int
-    email:str | None=None
+products= {
+    1:{"name":"black T shirt", "price":1500},
+    2:{"name":"Baggy jeans", "price":2000},
+    3:{"name":"White sweater","price":3000}
+    
+}
 
-class Students_response(BaseModel):
-    name:str
-    department:str
-    cgpa:float
-
-@app.post("/students",response_model=Students_response,status_code=status.HTTP_100_CONTINUE)
-def create_product(student:Students):
-    return student
+@app.get("/products/{product_id}")
+def get_product(product_id:int):
+    if product_id not in products:
+        raise HTTPException(
+            status_code=404,
+            detail="product not found"
+        )
+    return products[product_id]
